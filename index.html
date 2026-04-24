@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+<div class="slides" onclick="nextSlide()">
+
+    <!-- SLIDE 1 -->
+    <div class="slide active" style="background-image: url('foto1.jpeg');">
+        <h1 class="fade">Hai Indrry ❤️</h1>
+        <p class="fade delay1">Aku mau ngomong sesuatu...</p>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide" style="background-image: url('foto2.jpeg');">
+        <p class="fade">Kita udah lama deket ya 😊</p>
+        <p class="fade delay1">Aku nyaman banget sama kamu</p>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide" style="background-image: url('foto3.jpeg');">
+        <p class="fade">Semua momen kita...</p>
+        <p class="fade delay1">Bikin aku makin sayang ❤️</p>
+    </div>
+
+    <!-- SLIDE TERAKHIR -->
+    <div class="slide" style="background-image: url('foto4.jpeg');">
+        <h2 class="fade">Mau jadi pacarku? 🥹</h2>
+
+        <div class="buttons fade delay1">
+            <button class="yes" onclick="jawab(event)">Mau ❤️</button>
+            <button class="no" onmouseover="moveButton()" ontouchstart="moveButton()">Gak 🥹</button>
+        </div>
+
+        <p id="response"></p>
+    </div>
+
+</div>
+
+<!-- Musik -->
+<iframe id="music" width="0" height="0" src="" allow="autoplay"></iframe>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function nextSlide() {
+    if (currentSlide < slides.length - 1) {
+        slides[currentSlide].classList.remove("active");
+        currentSlide++;
+        slides[currentSlide].classList.add("active");
+    }
+}
+
+function jawab(event) {
+    event.stopPropagation();
+    document.getElementById("response").innerHTML =
+    "Yayyy! Maacii sayangg Love You ❤️😍";
+}
+
+const noBtn = document.querySelector(".no");
+
+function moveButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* MUSIK */
+function playMusic() {
+    let music = document.getElementById("music");
+
+    if (music.src === "") {
+        music.src = "https://www.youtube.com/embed/fWNaR-rxAic?autoplay=1&mute=1&loop=1&playlist=fWNaR-rxAic";
+
+        setTimeout(() => {
+            music.src = "https://www.youtube.com/embed/fWNaR-rxAic?autoplay=1&loop=1&playlist=fWNaR-rxAic";
+        }, 1000);
+    }
+}
+
+document.body.addEventListener("click", playMusic, { once: true });
+</script>
+
+</body>
+</html>

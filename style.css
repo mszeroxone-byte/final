@@ -1,0 +1,111 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.slides {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    text-align: center;
+    padding: 20px;
+
+    background-size: cover;
+    background-position: center;
+
+    animation: zoomBg 10s infinite alternate;
+}
+
+.slide.active {
+    display: flex;
+    animation: fadeIn 0.8s ease;
+}
+
+/* overlay gelap */
+.slide::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(3px);
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* teks di atas */
+.slide * {
+    position: relative;
+    z-index: 2;
+}
+
+/* animasi masuk */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(1.1); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* zoom background */
+@keyframes zoomBg {
+    from { background-size: 100%; }
+    to { background-size: 110%; }
+}
+
+/* text anim */
+.fade {
+    opacity: 0;
+    animation: textFade 1s forwards;
+}
+
+.delay1 {
+    animation-delay: 0.5s;
+}
+
+@keyframes textFade {
+    to { opacity: 1; }
+}
+
+/* tombol */
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+.yes {
+    background: #00c853;
+    color: white;
+}
+
+.no {
+    background: #d50000;
+    color: white;
+    transition: 0.2s;
+}
+
+#response {
+    margin-top: 20px;
+    font-size: 18px;
+}
